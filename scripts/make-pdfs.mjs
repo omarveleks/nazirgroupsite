@@ -61,6 +61,23 @@ try {
         img.replaceWith(flat);
         box.classList.remove('shade');
       }
+      // transparent logos: flatten onto white (and to greyscale) for the same reason
+      for (const img of document.querySelectorAll('.logos img')) {
+        if (!img.naturalWidth) continue;
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff';
+        g.fillRect(0, 0, c.width, c.height);
+        g.filter = 'grayscale(1)';
+        g.drawImage(img, 0, 0);
+        const w = img.getBoundingClientRect().width;
+        img.src = c.toDataURL('image/jpeg', 0.92);
+        await img.decode();
+        img.style.filter = 'none';
+        img.style.width = `${w}px`;
+      }
     });
     if (d.fixed) {
       // every fixed A4 page must hold its content

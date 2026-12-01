@@ -468,7 +468,7 @@ const fact = (p: (typeof projects)[number]) =>
   .cover-logo svg, .back-logo svg { color: #fff; width: 34mm; height: auto; }
   .cover-t { top: 150mm; }
   .cover-h { margin: 0; font: 300 50pt/0.98 var(--display); letter-spacing: -0.04em; color: #fff; }
-  .cover-foot { position: absolute; z-index: 2; left: 18mm; right: 18mm; bottom: 16mm; display: flex; justify-content: space-between; padding-top: 4mm; border-top: 0.6pt solid rgba(255,255,255,.3); font: 400 8pt/1 var(--body); color: rgba(255,255,255,.8); letter-spacing: .04em; }
+  .cover-foot { position: absolute; z-index: 2; left: 18mm; right: 18mm; bottom: 16mm; display: flex; justify-content: space-between; padding-top: 4mm; border-top: 0.6pt solid #4a5563; font: 400 8pt/1 var(--body); color: #d0d4d9; letter-spacing: .04em; }
   .cover-bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3mm; background: var(--blue); }
 
   .contents-img { position: absolute; left: 0; top: 0; bottom: 0; width: 80mm; }
@@ -482,7 +482,7 @@ const fact = (p: (typeof projects)[number]) =>
   .about-grid { display: grid; grid-template-columns: 64mm 1fr; gap: 9mm; margin: 9mm 0 8mm; }
   .about-ph { height: 72mm; }
   .about-figs { margin-top: 2mm; }
-  mark.hl { background: linear-gradient(transparent 58%, var(--tint) 58%); color: inherit; padding: 0 .06em; }
+  mark.hl { background: none; box-shadow: inset 0 -0.42em 0 var(--tint); color: inherit; padding: 0 .06em; } /* solid band: see-through gradients print pink in some viewers */
 
   .tl2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin-top: 10mm; }
   .ms { display: grid; grid-template-columns: 15mm 1fr; gap: 3mm; padding: 3.2mm 0; border-top: 0.6pt solid var(--line); }
@@ -558,7 +558,7 @@ const fact = (p: (typeof projects)[number]) =>
 
   .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6pt; background: var(--line); border: 0.6pt solid var(--line); margin: 10mm 0 10mm; }
   .logos li { height: 27mm; display: grid; place-items: center; padding: 4mm; background: #fff; text-align: center; }
-  .logos img { max-width: 80%; max-height: 13mm; width: auto; height: auto; filter: grayscale(1); opacity: .8; }
+  .logos img { max-width: 80%; max-height: 13mm; width: auto; height: auto; filter: grayscale(1); }
   .wmk { margin: 0; font: 600 12pt/1.1 var(--display); color: #1d3557; }
   .wmk.acr { font-size: 15pt; letter-spacing: .04em; }
   .wmk small { display: block; margin-top: 1.2mm; font: 500 5.5pt/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
@@ -581,10 +581,10 @@ const fact = (p: (typeof projects)[number]) =>
 
   .back-img { height: 100%; }
   .back-t { top: 70mm; }
-  .back-foot { position: absolute; z-index: 2; left: 18mm; right: 18mm; bottom: 22mm; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 7mm; border-top: 0.6pt solid rgba(255,255,255,.3); }
+  .back-foot { position: absolute; z-index: 2; left: 18mm; right: 18mm; bottom: 22mm; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 7mm; border-top: 0.6pt solid #4a5563; }
   .back-addr { margin: 0; font: 300 11pt/1.5 var(--display); color: #fff; }
   .back-logo { text-align: right; }
-  .back-logo p { margin: 3mm 0 0; font: 400 7.5pt/1.3 var(--body); color: rgba(255,255,255,.8); }
+  .back-logo p { margin: 3mm 0 0; font: 400 7.5pt/1.3 var(--body); color: #d0d4d9; }
   .accent { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 </style>
 </Print>
