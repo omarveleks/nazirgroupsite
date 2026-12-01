@@ -19,7 +19,8 @@ const docs = [
   { url: '/print/capability/', file: 'nazir-capability-statement.pdf', title: 'Capability Statement', fixed: true },
   { url: '/print/project-list/', file: 'nazir-project-list.pdf', title: 'Project List', fixed: false },
 ];
-const browser = await chromium.launch();
+// CHROMIUM_PATH: use a preinstalled Chromium when Playwright's own download is absent
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 let failed = false;
 try {
   for (const d of docs) {
@@ -29,6 +30,37 @@ try {
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))));
+    });
+    // Bake each shaded photo (image plus its gradient) into one flat image. Chrome writes the
+    // see-through gradient as a soft mask, which Apple Preview and iOS render with a pink cast.
+    await page.evaluate(async () => {
+      for (const box of document.querySelectorAll('.shade')) {
+        const img = box.querySelector('img');
+        if (!img || !img.naturalWidth) continue;
+        const r = box.getBoundingClientRect();
+        const k = 3;
+        const c = document.createElement('canvas');
+        c.width = Math.round(r.width * k);
+        c.height = Math.round(r.height * k);
+        const g = c.getContext('2d');
+        // object-fit: cover, honouring the image's object-position
+        const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+        const s = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight);
+        const w = img.naturalWidth * s, h = img.naturalHeight * s;
+        g.drawImage(img, (c.width - w) * (isNaN(px) ? 0.5 : px), (c.height - h) * (isNaN(py) ? 0.5 : py), w, h);
+        const grad = g.createLinearGradient(0, c.height, 0, 0);
+        grad.addColorStop(0, 'rgba(8,16,28,0.9)');
+        grad.addColorStop(0.55, 'rgba(8,16,28,0.45)');
+        grad.addColorStop(1, 'rgba(8,16,28,0.15)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, c.width, c.height);
+        const flat = new Image();
+        flat.src = c.toDataURL('image/jpeg', 0.86);
+        await flat.decode();
+        flat.style.cssText = 'width:100%;height:100%;display:block;object-fit:fill';
+        img.replaceWith(flat);
+        box.classList.remove('shade');
+      }
     });
     if (d.fixed) {
       // every fixed A4 page must hold its content

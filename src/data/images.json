@@ -125,6 +125,17 @@
       "width": 1400,
       "height": 934
     },
+    "pakistan-site-crew": {
+      "widths": [
+        480,
+        960,
+        1600,
+        2200,
+        2400
+      ],
+      "width": 2400,
+      "height": 1500
+    },
     "pipeline": {
       "widths": [
         480,

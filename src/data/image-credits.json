@@ -244,6 +244,17 @@
         "/",
         "/projects/"
       ]
+    },
+    {
+      "file": "public/images/photos/pakistan-site-crew-*.{avif,webp,jpg}",
+      "source": "https://unsplash.com/photos/construction-workers-are-working-on-a-construction-site-E_pEPAe6HpI (Unsplash License, photographer Jalal Ajmal)",
+      "owner": "Jalal Ajmal (Unsplash)",
+      "date_fetched": "2026-12-01",
+      "depicts": "Concrete pour on a building foundation with a site crew, Pakistan (generic; not a company project)",
+      "nazir_project": false,
+      "used_on": [
+        "/downloads/nazir-company-profile.pdf"
+      ]
     }
   ]
 }

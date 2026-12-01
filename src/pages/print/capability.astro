@@ -7,7 +7,7 @@ import { CAPABILITIES, MAX_AC_KV, PRESENCE_ORDER } from '../../lib/site';
 import { country } from '../../lib/data';
 import { jpg, pad2, list } from '../../lib/print';
 
-const sel = company.home_selected.map(projectBySlug);
+const sel = company.home_selected.slice(0, 5).map(projectBySlug); // five fit beside the capabilities
 ---
 <Print title="Nazir and Company: Capability Statement">
   <section class="page">
